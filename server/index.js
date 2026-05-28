@@ -10,10 +10,13 @@ app.use(express.json()); // Enable JSON body parsing
 
 // MySQL Database Config
 const dbConfig = {
-  host: '127.0.0.1',
-  user: 'root',
-  password: '', // Default XAMPP MySQL has no password
+  host: process.env.DB_HOST || '127.0.0.1',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  port: process.env.DB_PORT || 3306,
 };
+
+const DB_NAME = process.env.DB_NAME || 'connect4_db';
 
 let db = null;
 const fallbackUsers = {}; // Memory fallback if MySQL is offline
@@ -22,13 +25,13 @@ async function initDatabase() {
   try {
     // 1. Connect to MySQL server to check/create the DB
     const tempConn = await mysql.createConnection(dbConfig);
-    await tempConn.query(`CREATE DATABASE IF NOT EXISTS connect4_db`);
+    await tempConn.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\``);
     await tempConn.end();
 
     // 2. Connect to the actual database pool
     db = mysql.createPool({
       ...dbConfig,
-      database: 'connect4_db',
+      database: DB_NAME,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0
