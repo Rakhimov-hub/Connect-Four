@@ -101,7 +101,8 @@ export function useGameLogic() {
     // Sync with XAMPP MySQL database if logged in
     if (isLoggedIn && newProfile?.name) {
       try {
-        await fetch('http://localhost:3001/api/save-profile', {
+        const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+        await fetch(`${apiBase}/api/save-profile`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -215,7 +216,8 @@ export function useGameLogic() {
     setOpponentType('online');
     
     // Connect to WebSocket server running on local port 3001
-    const socket = new WebSocket('ws://localhost:3001');
+    const wsUrl = import.meta.env.VITE_WS_URL || 'ws://localhost:3001';
+    const socket = new WebSocket(wsUrl);
     socketRef.current = socket;
 
     socket.onopen = () => {
