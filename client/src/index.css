@@ -1,0 +1,341 @@
+:root {
+  /* Theme colors - Dark Mode Premium */
+  --bg-deep: 224 25% 6%;
+  --bg-panel: 223 20% 12%;
+  --bg-card: 223 20% 16%;
+  
+  --border-glow: 247 95% 60%;
+  
+  /* Token Colors & Glows */
+  --color-red: 346 95% 58%;
+  --color-red-glow: 346 95% 58% / 0.4;
+  --color-yellow: 48 95% 55%;
+  --color-yellow-glow: 48 95% 55% / 0.4;
+  
+  /* Interface accents */
+  --accent-neon: 263 90% 64%;
+  --accent-cyan: 190 95% 50%;
+  --accent-green: 142 70% 50%;
+  --accent-gold: 47 95% 50%;
+  
+  --text-primary: 210 40% 98%;
+  --text-secondary: 215 20% 70%;
+  --text-muted: 215 15% 45%;
+
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: hsl(var(--text-primary));
+  background-color: hsl(var(--bg-deep));
+  
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 50% 0%, hsl(263 50% 12%), hsl(var(--bg-deep)));
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--bg-deep));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--bg-card));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent-neon));
+}
+
+/* Typography headers with Outfit Font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+/* Premium Card Overlay (Glassmorphism) */
+.glass-panel {
+  background: rgba(18, 22, 35, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Glowing Neon Elements */
+.glow-neon {
+  box-shadow: 0 0 15px hsl(var(--accent-neon) / 0.3);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 15px hsl(var(--accent-cyan) / 0.4);
+}
+
+/* Micro-Animations & Effects */
+.btn-primary {
+  background: linear-gradient(135deg, hsl(var(--accent-neon)), hsl(280 85% 55%));
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px hsl(var(--accent-neon) / 0.3);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px hsl(var(--accent-neon) / 0.5);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: hsl(var(--text-primary));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Chip style badges */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.1);
+  color: hsl(var(--text-secondary));
+}
+
+.badge-pro {
+  background: linear-gradient(135deg, hsl(var(--accent-gold)), #ffa800);
+  color: #121000;
+}
+
+/* Animations for pieces dropping */
+@keyframes drop {
+  0% {
+    transform: translateY(-500px);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  80% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  90% {
+    transform: translateY(-20px);
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+  }
+  95% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  98% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.drop-animation {
+  animation: drop 0.45s ease-out forwards;
+}
+
+/* Shake animation for columns that are full or errors */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.shake-animation {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Connect 4 Line Connection Animation */
+@keyframes pulse-highlight {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px var(--pulse-color);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px var(--pulse-color);
+    border: 3px solid #fff;
+  }
+}
+
+.winning-cell {
+  position: relative;
+  z-index: 10;
+}
+
+.winning-cell::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid white;
+  animation: pulse-highlight 1.5s infinite;
+}
+
+/* Grid & Layout Helpers */
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+  margin-top: 24px;
+  flex-grow: 1;
+}
+
+@media (max-width: 1100px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Token Themes/Skins Styles */
+.token {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 -5px 12px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.token::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 15%;
+  width: 30%;
+  height: 20%;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  transform: rotate(-15deg);
+}
+
+/* Classic Theme */
+.skin-classic.token-red {
+  background: radial-gradient(circle at 35% 35%, #ff4b72, #ab0027);
+  box-shadow: 0 0 15px rgba(255, 75, 114, 0.4);
+}
+.skin-classic.token-yellow {
+  background: radial-gradient(circle at 35% 35%, #ffd43f, #c79000);
+  box-shadow: 0 0 15px rgba(255, 212, 63, 0.4);
+}
+
+/* Neon Glow Theme */
+.skin-neon.token-red {
+  background: #120114;
+  border: 3px solid #ff0055;
+  box-shadow: 0 0 18px #ff0055, inset 0 0 12px #ff0055;
+}
+.skin-neon.token-yellow {
+  background: #011413;
+  border: 3px solid #00f3ff;
+  box-shadow: 0 0 18px #00f3ff, inset 0 0 12px #00f3ff;
+}
+
+/* Holographic Theme */
+.skin-holo.token-red {
+  background: linear-gradient(135deg, #00f5d4 0%, #7b2cbf 50%, #ff007f 100%);
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.6);
+  opacity: 0.9;
+}
+.skin-holo.token-yellow {
+  background: linear-gradient(135deg, #ff007f 0%, #feb139 50%, #00f5d4 100%);
+  box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+  opacity: 0.9;
+}
+
+/* Golden Emperor Theme */
+.skin-gold.token-red {
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #dfb76c 40%, #8c6013 100%);
+  border: 1px solid #ffe699;
+  box-shadow: 0 0 15px rgba(223, 183, 108, 0.5);
+}
+.skin-gold.token-yellow {
+  background: radial-gradient(circle at 35% 35%, #2a2a2a 0%, #151515 100%);
+  border: 2px solid #dfb76c;
+  box-shadow: 0 0 15px rgba(223, 183, 108, 0.3);
+}
+
+/* Wooden Retro Theme */
+.skin-wood.token-red {
+  background: radial-gradient(circle at 35% 35%, #8b5a2b, #4a270f);
+  border: 2px solid #5a3215;
+  box-shadow: inset 0 -3px 8px rgba(0,0,0,0.5);
+}
+.skin-wood.token-yellow {
+  background: radial-gradient(circle at 35% 35%, #d2b48c, #8b7355);
+  border: 2px solid #a38d72;
+  box-shadow: inset 0 -3px 8px rgba(0,0,0,0.5);
+}

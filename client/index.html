@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z'/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Connect 4: Blitz & Tactics - A futuristic, competitive multiplayer web platform for Four in a Row. Play online, use strategic powerups, climb city leaderboards, and get analyzed by our advanced AI Coach." />
+    <title>Connect 4: Blitz & Tactics | Modern Online Arena</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Global JS Error Visualizer for Debugging -->
+    <script>
+      window.addEventListener('error', function(event) {
+        const errorBox = document.createElement('div');
+        errorBox.style.position = 'fixed';
+        errorBox.style.top = '0';
+        errorBox.style.left = '0';
+        errorBox.style.width = '100%';
+        errorBox.style.background = '#ef4444';
+        errorBox.style.color = '#ffffff';
+        errorBox.style.padding = '20px';
+        errorBox.style.zIndex = '999999';
+        errorBox.style.fontSize = '14px';
+        errorBox.style.fontFamily = 'monospace';
+        errorBox.style.whiteSpace = 'pre-wrap';
+        errorBox.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+        errorBox.innerHTML = '<strong>[Uncaught JS Error]:</strong> ' + event.message + '\nat ' + event.filename + ':' + event.lineno + ':' + event.colno;
+        document.body.appendChild(errorBox);
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        const errorBox = document.createElement('div');
+        errorBox.style.position = 'fixed';
+        errorBox.style.top = '0';
+        errorBox.style.left = '0';
+        errorBox.style.width = '100%';
+        errorBox.style.background = '#ef4444';
+        errorBox.style.color = '#ffffff';
+        errorBox.style.padding = '20px';
+        errorBox.style.zIndex = '999999';
+        errorBox.style.fontSize = '14px';
+        errorBox.style.fontFamily = 'monospace';
+        errorBox.style.whiteSpace = 'pre-wrap';
+        errorBox.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+        errorBox.innerHTML = '<strong>[Unhandled Promise Rejection]:</strong> ' + event.reason;
+        document.body.appendChild(errorBox);
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
