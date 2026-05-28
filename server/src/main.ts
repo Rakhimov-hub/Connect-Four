@@ -8,6 +8,9 @@ async function bootstrap() {
   // Включаем CORS для всех запросов
   app.enableCors();
   
+  // Устанавливаем префикс /api для соответствия роутам
+  app.setGlobalPrefix('api');
+  
   // Регистрируем адаптер для поддержки нативных WebSockets в браузере
   app.useWebSocketAdapter(new WsAdapter(app));
   

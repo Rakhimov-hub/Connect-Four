@@ -4,9 +4,10 @@ import { ExpressAdapter } from '@nestjs/platform-express';
 import express from 'express';
 
 const server = express();
+let isInitialized = false;
 
-const createNestServer = async (expressInstance) => {
-  const app = await NestFactory.create(AppModule, new ExpressAdapter(expressInstance));
+const bootstrap = async () => {
+  const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
   
   // Включаем CORS
   app.enableCors();
@@ -14,10 +15,15 @@ const createNestServer = async (expressInstance) => {
   // Устанавливаем префикс /api для соответствия роутингу Vercel
   app.setGlobalPrefix('api');
   
-  // Инициализируем приложение без запуска прослушивания порта (Vercel вызывает express напрямую)
+  // Инициализируем NestJS (без запуска прослушивания порта)
   await app.init();
+  isInitialized = true;
 };
 
-createNestServer(server);
-
-export default server;
+// Экспортируем функцию-обработчик для Vercel Serverless
+export default async (req: any, res: any) => {
+  if (!isInitialized) {
+    await bootstrap();
+  }
+  return server(req, res);
+};
