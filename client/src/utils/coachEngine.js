@@ -101,8 +101,9 @@ function copyBoard(board) {
 
 // Check for winning lines passing through a cell
 export function checkWin(board, r, c) {
-  const p = board[r][c];
-  if (!p) return null;
+  const val = board[r][c];
+  if (!val) return null;
+  const p = val.split('-')[0]; // Нормализуем ('red-shield' -> 'red')
 
   // Directions: [dr, dc]
   const dirs = [
@@ -119,7 +120,7 @@ export function checkWin(board, r, c) {
     // Check forward
     let nr = r + dr;
     let nc = c + dc;
-    while (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && board[nr][nc] === p) {
+    while (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && board[nr][nc] && board[nr][nc].split('-')[0] === p) {
       count++;
       cells.push([nr, nc]);
       nr += dr;
@@ -129,7 +130,7 @@ export function checkWin(board, r, c) {
     // Check backward
     nr = r - dr;
     nc = c - dc;
-    while (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && board[nr][nc] === p) {
+    while (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && board[nr][nc] && board[nr][nc].split('-')[0] === p) {
       count++;
       cells.push([nr, nc]);
       nr -= dr;

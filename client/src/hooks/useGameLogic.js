@@ -518,7 +518,9 @@ export function useGameLogic() {
     playSound(powerUp ? 'powerup' : 'drop');
 
     const nextBoard = board.map(r => [...r]);
-    const player = currentPlayer;
+    const player = opponentType === 'online'
+      ? (fromOpponent ? (mySymbol === 'red' ? 'yellow' : 'red') : mySymbol)
+      : currentPlayer;
 
     // Power-up Action Execution
     if (powerUp === 'bomb') {
