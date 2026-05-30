@@ -244,7 +244,16 @@ export function useGameLogic() {
       }
     };
 
-    socket.onmessage = (event) => {
+    socket.onclose = () => {
+      setOnlineStatus('disconnected');
+    };
+  };
+
+  // Keep WebSocket message handler updated with the latest React state (no stale closures)
+  useEffect(() => {
+    if (!socketRef.current) return;
+
+    socketRef.current.onmessage = (event) => {
       const message = JSON.parse(event.data);
       const { type, roomId: serverRoomId, payload } = message;
 
@@ -329,11 +338,7 @@ export function useGameLogic() {
           break;
       }
     };
-
-    socket.onclose = () => {
-      setOnlineStatus('disconnected');
-    };
-  };
+  });
 
   const sendChatMessage = (text) => {
     if (socketRef.current && socketRef.current.readyState === WebSocket.OPEN) {
