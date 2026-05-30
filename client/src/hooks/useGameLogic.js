@@ -281,7 +281,7 @@ export function useGameLogic() {
 
         case 'MOVE_MADE': {
           const { col, powerUp } = payload;
-          applyPiece(col, powerUp, false);
+          applyPiece(col, powerUp, true);
           break;
         }
 
@@ -311,7 +311,9 @@ export function useGameLogic() {
 
         case 'REMATCH_REQUESTED':
           // Opponent wants rematch
-          alert('Соперник предлагает сыграть еще раз!');
+          if (window.confirm('Соперник предлагает сыграть еще раз! Начать заново?')) {
+            acceptRematch();
+          }
           break;
 
         case 'REMATCH_STARTED':
